@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO метатеги (по заданию) -->
+    <meta name="keywords" content="Python, программирование, обучение, школьники, SmartCode, уроки">
+    <meta name="description" content="SmartCode - образовательный ресурс для школьников 7-9 классов. Изучай основы Python с помощью коротких уроков и практических задач.">
+    
+    <title>SmartCode - Главная</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Фавикон -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Логотип SmartCode" width="40" height="40" class="logo-img">
+            <span class="logo-text">SmartCode</span>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="lessons.html" class="nav-link">Уроки</a>
+            <a href="progress.html" class="nav-link">Мой прогресс</a>
+        </nav>
+        
+        
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Секция приветствия -->
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1>Учись кодить на Python</h1>
+                <p>Короткие уроки, практические задачи и отслеживание прогресса. Начни свой путь в IT прямо сейчас.</p>
+                <a href="lessons.html" class="btn btn-primary">Начать обучение</a>
+            </div>
+            <!-- Иллюстрация с подписью -->
+            <figure class="hero-figure">
+                <img src="images/hero-illustration.png" alt="Иллюстрация программирования" width="200" height="150">
+                <figcaption>Программирование — это просто!</figcaption>
+            </figure>
+        </section>
+
+        <!-- Секция преимуществ -->
+        <section class="features-section">
+            <h2>Почему SmartCode?</h2>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <h3>Короткие уроки</h3>
+                    <p>Никакой воды. Только необходимая теория для решения задач.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Практика</h3>
+                    <p>После каждого урока ты закрепляешь знания в реальном коде.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Мой прогресс</h3>
+                    <p>Следи за своими достижениями и не теряй мотивацию.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>SmartCode</h3>
+                <p>Образовательный ресурс для школьников.<br>Учись программировать с удовольствием!</p>
+            </div>
+            <!-- Форма обратной связи -->
+            <div class="feedback-form">
+                <h4>Остались вопросы? Напишите нам!</h4>
+                <form action="#" method="POST">
+                    <div class="form-row">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <textarea placeholder="Текст сообщения..." required></textarea>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОБИЛЬНОЕ НИЖНЕЕ МЕНЮ (должно быть здесь, в самом низу) -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="m-nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Главная
+        </a>
+        <a href="lessons.html" class="m-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            Уроки
+        </a>
+        <a href="progress.html" class="m-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            Мой прогресс
+        </a>
+    </nav>
+
+</body>
+</html>

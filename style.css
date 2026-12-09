@@ -222,31 +222,74 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
 }
 
 /* --- ЕДИНСТВЕННЫЙ ПРАВИЛЬНЫЙ БЛОК АДАПТИВНОСТИ --- */
+/* ========================================= */
+/* ПЛАНШЕТНАЯ ВЕРСИЯ (до 992px)              */
+/* ========================================= */
+@media (max-width: 992px) {
+    /* Сетки становятся в 2 колонки вместо 3 */
+    .features-grid, .lessons-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .hero-text h1 { font-size: 36px; }
+    
+    /* Меню чуть уменьшаем */
+    .nav { gap: 20px; }
+    .nav-link { font-size: 15px; }
+
+    /* Центрируем заголовки на планшетах (по заданию) */
+    h1, h2, .page-title {
+        text-align: center;
+    }
+}
+
+/* ========================================= */
+/* МОБИЛЬНАЯ ВЕРСИЯ (до 768px)               */
+/* ========================================= */
 @media (max-width: 768px) {
-        .header { 
+    /* Шапка */
+    .header { 
         padding: 10px 20px; 
         height: 70px; 
         justify-content: flex-start; 
     }
+    .logo-container { position: static; }
+    .nav { display: none; } /* Прячем верхнее меню */
+
+    /* Заголовки меньше и по центру (по заданию) */
+    h1, h2, .page-title { 
+        font-size: 26px; 
+        text-align: center; 
+        margin-bottom: 20px;
+    }
     
-    .logo-container { 
-        position: static; 
+    /* Параграфы занимают 100% ширины и центрируются (по заданию) */
+    p { width: 100%; text-align: center; }
+
+    /* Изображения компактные и по центру (по заданию) */
+    .hero-section { flex-direction: column; text-align: center; padding: 30px 20px; }
+    .hero-figure { margin: 20px auto 0 auto; display: block; width: 100%; }
+    .hero-figure img { 
+        max-width: 80%; 
+        height: auto; 
+        margin: 0 auto; 
     }
 
-    .nav { display: none; } /* Прячем верхнее меню! */
+    /* Списки и сетки в одну колонку (по заданию) */
+    .features-grid, .lessons-grid, .progress-layout { 
+        grid-template-columns: 1fr; 
+    }
     
-    .hero-section { flex-direction: column; text-align: center; padding: 30px 20px; }
-    .profile-section {
-        flex-direction: column;
-        text-align: center;
-    }
-    .hero-text h1 { font-size: 28px; }
-    .features-grid, .lessons-grid, .progress-layout { grid-template-columns: 1fr; }
-    .main-content { padding: 20px; padding-bottom: 80px; }
+    /* Отступы контента */
+    .main-content { padding: 20px; padding-bottom: 100px; }
     .footer-content { flex-direction: column; }
-        .footer {
-        padding-bottom: 100px; /* Добавляем место для нижнего меню */
-    }
+    
+    /* Профиль на странице прогресса */
+    .profile-section { flex-direction: column; text-align: center; }
+
+    /* Место под мобильное меню в подвале */
+    .footer { padding-bottom: 100px; }
+
+    /* МОБИЛЬНОЕ НИЖНЕЕ МЕНЮ (эффект появления) */
     .mobile-bottom-nav {
         display: flex;
         position: fixed;
@@ -258,6 +301,7 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
         justify-content: space-around;
         padding: 10px 0 20px 0;
         z-index: 1000;
+        animation: slideUp 0.3s ease-out; /* Эффект появления меню */
     }
     
     .m-nav-item {
@@ -274,24 +318,43 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
     .m-nav-item.active { color: var(--primary); }
     .m-nav-item svg { width: 22px; height: 22px; }
 }
-/* --- Выполнение требований лабы 6 (селекторы) --- */
 
-/* Селектор по идентификатору (ID) */
-#main-logo {
-    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
-    transition: transform 0.3s;
+/* ========================================= */
+/* АНИМАЦИИ (по заданию лабы 7)              */
+/* ========================================= */
+/* 1. Выпадение мобильного меню снизу */
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
 }
 
-#main-logo:hover {
-    transform: rotate(10deg);
+/* 2. Плавное появление блоков (Fade-in) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Селектор по атрибуту */
-input[type="email"] {
-    border: 2px solid var(--accent);
+/* Применяем эффект появления ко всем карточкам и блокам */
+.hero-section, 
+.lesson-card, 
+.progress-card, 
+.feature-card, 
+.profile-section {
+    animation: fadeIn 0.6s ease-out forwards;
 }
 
-/* Вложенный селектор (потомок) */
-.lesson-card h2 {
-    color: var(--primary);
+/* ========================================= */
+/* ДОСТУПНОСТЬ (A11Y)                        */
+/* ========================================= */
+/* Делаем видимую обводку при навигации с клавиатуры (Tab) */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
 }

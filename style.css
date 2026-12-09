@@ -274,3 +274,24 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
     .m-nav-item.active { color: var(--primary); }
     .m-nav-item svg { width: 22px; height: 22px; }
 }
+/* --- Выполнение требований лабы 6 (селекторы) --- */
+
+/* Селектор по идентификатору (ID) */
+#main-logo {
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+    transition: transform 0.3s;
+}
+
+#main-logo:hover {
+    transform: rotate(10deg);
+}
+
+/* Селектор по атрибуту */
+input[type="email"] {
+    border: 2px solid var(--accent);
+}
+
+/* Вложенный селектор (потомок) */
+.lesson-card h2 {
+    color: var(--primary);
+}

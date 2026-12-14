@@ -14,84 +14,147 @@
 
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+}
+
+html,
+body {
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Roboto', sans-serif !important;
     background-color: var(--bg-site);
     color: var(--text-main);
     line-height: 1.6;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    margin: 0;
 }
 
-/* --- Шапка сайта (Header) --- */
+img,
+svg {
+    max-width: 100%;
+}
+
+.navbar,
+.navbar-brand,
+.nav-link,
+.btn,
+.form-control,
+.form-select,
+.form-label,
+.modal-content,
+.nav-tabs .nav-link {
+    font-family: 'Roboto', sans-serif !important;
+}
+
+/* --- Шапка --- */
 .header {
     background-color: var(--white);
     border-bottom: 1px solid var(--border);
-    padding: 0 40px;
-    height: 80px;
-    display: flex;
-    justify-content: center; /* Центрируем меню */
-    align-items: center;
     position: sticky;
     top: 0;
-    z-index: 100;
-    position: relative; /* Чтобы прикрепить логотип абсолютно */
+    z-index: 1030;
+}
+
+.header .navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 80px;
+}
+
+.header .navbar > .container {
+    flex-wrap: nowrap;
 }
 
 .logo-container {
     display: flex;
     align-items: center;
     gap: 12px;
-    position: absolute; /* Логотип всегда будет слева */
-    left: 40px; 
-}
-
-.nav {
-    display: flex;
-    gap: 32px;
-}
-
-.nav-link {
     text-decoration: none;
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+.logo-img {
+    display: block;
+    object-fit: contain;
+}
+
+/* Селектор по ID (Лаба 6) */
+#main-logo {
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+    transition: transform 0.3s;
+}
+
+#main-logo:hover {
+    transform: rotate(10deg);
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--primary);
+    text-transform: none !important;
+    white-space: nowrap;
+}
+
+.navbar .nav-link {
     font-size: 16px;
     font-weight: 500;
-    color: var(--text-light);
-    padding: 28px 0;
+    color: var(--text-light) !important;
+    padding: 0.5rem 0 !important;
     border-bottom: 3px solid transparent;
     transition: color 0.2s;
+    white-space: nowrap;
 }
 
-.nav-link:hover { color: var(--primary); }
-.nav-link.active { color: var(--primary); border-bottom-color: var(--primary); }
+.navbar .nav-link:hover {
+    color: var(--primary) !important;
+}
 
-/* --- Основной контент (Main) --- */
+.navbar .nav-link.active {
+    color: var(--primary) !important;
+    border-bottom-color: var(--primary);
+}
+
+/* Кнопка в шапке компактная */
+.header .navbar .btn {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.85rem !important;
+    font-size: 0.875rem !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* --- Основной контент --- */
 .main-content {
     flex: 1;
     max-width: 1200px;
     width: 100%;
     margin: 0 auto;
-    padding: 40px;
+    padding: 40px 24px;
 }
 
 .page-title {
     font-size: 32px;
     color: var(--primary);
     margin-bottom: 32px;
+    font-weight: 700;
 }
 
-/* --- Главная: Hero Section --- */
+/* --- Hero --- */
 .hero-section {
     background: var(--white);
     border-radius: 16px;
-    padding: 60px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 50px 40px;
     border: 1px solid var(--border);
     margin-bottom: 40px;
 }
@@ -101,91 +164,155 @@ body {
     color: var(--primary);
     margin-bottom: 16px;
     line-height: 1.2;
+    font-weight: 700;
 }
 
 .hero-text p {
     font-size: 18px;
     color: var(--text-light);
-    margin-bottom: 32px;
-    max-width: 500px;
+    margin-bottom: 28px;
+    max-width: 520px;
 }
 
-.hero-figure { text-align: center; color: var(--text-light); font-size: 14px; font-style: italic; }
+.hero-figure {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+    font-style: italic;
+    margin: 0;
+}
+
+.hero-figure img {
+    max-width: 100%;
+    height: auto;
+}
 
 /* --- Кнопки --- */
 .btn {
-    display: inline-block;
-    padding: 12px 24px;
     border-radius: 8px;
-    font-size: 16px;
     font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-    border: none;
-    text-align: center;
-    transition: opacity 0.2s;
 }
-.btn:hover { opacity: 0.9; }
-.btn-primary { background-color: var(--accent); color: var(--white); }
-.btn-secondary { background-color: transparent; color: var(--accent); border: 2px solid var(--accent); }
-.btn-light { background-color: var(--white); color: var(--primary); }
+
+.btn-primary {
+    --bs-btn-bg: #3B82F6;
+    --bs-btn-border-color: #3B82F6;
+    --bs-btn-hover-bg: #1E3A8A;
+    --bs-btn-hover-border-color: #1E3A8A;
+    --bs-btn-active-bg: #1E3A8A;
+    --bs-btn-active-border-color: #1E3A8A;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #3B82F6;
+    --bs-btn-border-color: #3B82F6;
+    --bs-btn-hover-bg: #3B82F6;
+    --bs-btn-hover-border-color: #3B82F6;
+    --bs-btn-active-bg: #1E3A8A;
+    --bs-btn-active-border-color: #1E3A8A;
+}
+
+.btn-success {
+    --bs-btn-bg: #22C55E;
+    --bs-btn-border-color: #22C55E;
+    --bs-btn-hover-bg: #16A34A;
+    --bs-btn-hover-border-color: #16A34A;
+}
 
 /* --- Карточки преимуществ --- */
-.features-section h2 { margin-bottom: 24px; color: var(--primary); }
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.feature-card { background: var(--white); padding: 24px; border-radius: 16px; border: 1px solid var(--border); }
-.feature-card h3 { color: var(--primary); margin-bottom: 12px; }
+.features-section h2 {
+    margin-bottom: 24px;
+    color: var(--primary);
+    font-weight: 700;
+}
 
-/* --- Страница Уроков --- */
-.lessons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
-.lesson-card { background: var(--white); padding: 24px; border-radius: 16px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 16px; }
-.lesson-header { display: flex; justify-content: space-between; align-items: flex-start; }
-.lesson-header h2 { font-size: 18px; color: var(--primary); }
-.lesson-card p { flex: 1; color: var(--text-light); font-size: 14px; }
+.feature-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+}
 
-.status-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; }
-.status-icon.success { background: #DCFCE7; color: var(--success); }
-.status-icon.active { color: var(--accent); border: 2px solid var(--accent); }
-.status-icon.locked-icon { background: #F1F5F9; }
-.lesson-card.locked { opacity: 0.6; }
+.feature-card .card-body {
+    padding: 24px;
+}
 
-/* --- Страница Прогресса --- */
-.progress-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
-.progress-card { background: var(--white); padding: 32px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px; }
-.progress-stats { display: flex; justify-content: space-between; margin: 16px 0; font-weight: 500; }
-.success-text { color: var(--success); font-weight: 700; }
-.progress-bar { width: 100%; height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; }
-.progress-fill { height: 100%; width: 33%; background: var(--success); }
-.completed-list { list-style: none; margin-top: 16px; }
-.completed-list li { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg-site); border-radius: 8px; font-weight: 500; }
-.check-icon { color: var(--success); font-weight: bold; }
-.continue-card { background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--white); padding: 32px; border-radius: 16px; }
-.continue-card h3 { margin-bottom: 12px; }
-.continue-card p { margin-bottom: 24px; opacity: 0.9; }
-.continue-card .btn { width: 100%; }
+.feature-card h3 {
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
 
-/* --- Дополнительно (details) --- */
-.extra-info { background: var(--white); padding: 24px; border-radius: 16px; border: 1px solid var(--border); }
-summary { cursor: pointer; font-weight: 500; color: var(--primary); }
+.feature-card p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
 
-/* --- Подвал (Footer) --- */
-.footer { background-color: var(--white); border-top: 1px solid var(--border); padding: 40px; margin-top: auto; }
-.footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; gap: 40px; }
-.footer-info h3 { color: var(--primary); margin-bottom: 8px; }
-.footer-info p { color: var(--text-light); font-size: 14px; }
+/* --- Уроки --- */
+.lessons-grid {
+    margin-bottom: 40px;
+}
 
-.feedback-form { flex: 1; max-width: 400px; }
-.feedback-form h4 { margin-bottom: 16px; }
-.feedback-form form { display: flex; flex-direction: column; gap: 12px; }
-.form-row { display: flex; gap: 12px; }
-.form-row input { flex: 1; }
-.feedback-form input, .feedback-form textarea { padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; }
-.feedback-form textarea { resize: vertical; height: 80px; }
-/* --- Профиль на странице прогресса --- */
-.profile-section {
+.lesson-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+.lesson-card .card-body {
+    padding: 24px;
+    gap: 16px;
+}
+
+.lesson-header {
     display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.lesson-header h2 {
+    font-size: 18px;
+    color: var(--primary);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Вложенный селектор (Лаба 6) */
+.lesson-card p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.status-icon {
+    display: inline-flex;
     align-items: center;
-    gap: 24px;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.status-icon.success {
+    background: #DCFCE7;
+    color: var(--success);
+}
+
+.status-icon.active {
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.status-icon.locked-icon {
+    background: #F1F5F9;
+}
+
+/* --- Прогресс --- */
+.profile-section {
     background: var(--white);
     padding: 24px 32px;
     border-radius: 16px;
@@ -204,92 +331,404 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
     justify-content: center;
     font-size: 32px;
     font-weight: 700;
+    flex-shrink: 0;
 }
 
 .profile-info h2 {
     color: var(--primary);
     margin-bottom: 4px;
     font-size: 24px;
+    font-weight: 700;
 }
 
 .profile-info p {
     color: var(--text-light);
     font-size: 15px;
+    margin: 0;
 }
-/* --- НИЖНЕЕ МОБИЛЬНОЕ МЕНЮ (Скрыто на ПК) --- */
+
+.progress-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 16px 0;
+    font-weight: 500;
+}
+
+.success-text {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.progress {
+    height: 12px;
+    background-color: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--success);
+}
+
+.completed-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 16px 0 0 0;
+}
+
+.completed-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-site);
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.check-icon {
+    color: var(--success);
+    font-weight: bold;
+}
+
+.continue-card {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--white);
+    padding: 32px;
+    border-radius: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.continue-card h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.continue-card p {
+    margin-bottom: 24px;
+    opacity: 0.9;
+}
+
+.continue-card .btn {
+    width: 100%;
+}
+
+/* --- Дополнительно (details) --- */
+.extra-info {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+/* Селектор по тегу (Лаба 6) */
+summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--primary);
+    transition: color 0.2s;
+}
+
+/* --- Подвал --- */
+.footer {
+    background-color: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    margin-top: auto;
+}
+
+.footer-info h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.footer-info p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin: 0;
+}
+
+.feedback-form h4 {
+    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Селектор по атрибуту (Лаба 6) */
+input[type="email"] {
+    border: 2px solid var(--accent);
+}
+
+/* ========================================= */
+/* МОДАЛКА: одна прокрутка внутри            */
+/* ========================================= */
+html:has(body.modal-open),
+body.modal-open {
+    overflow: hidden !important;
+    padding-right: 0 !important;
+}
+
+.modal {
+    overflow: hidden !important;
+}
+
+.modal-dialog-scrollable {
+    height: calc(100% - 1.5rem) !important;
+    margin: 0.75rem auto !important;
+    max-width: 720px;
+}
+
+.modal-dialog-scrollable .modal-content {
+    max-height: 100% !important;
+    overflow: hidden !important;
+    border-radius: 16px;
+    border: none;
+}
+
+.modal-dialog-scrollable .modal-body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    min-height: 0;
+    padding: 8px 20px 20px;
+}
+
+.modal-dialog-scrollable .modal-header {
+    padding: 16px 20px 8px;
+    flex-shrink: 0;
+}
+
+/* --- Мобильное нижнее меню --- */
 .mobile-bottom-nav {
     display: none;
 }
 
-/* --- ЕДИНСТВЕННЫЙ ПРАВИЛЬНЫЙ БЛОК АДАПТИВНОСТИ --- */
 /* ========================================= */
-/* ПЛАНШЕТНАЯ ВЕРСИЯ (до 992px)              */
+/* ПЛАНШЕТ И МОБИЛКА (контент, до 991.98px)  */
 /* ========================================= */
-@media (max-width: 992px) {
-    /* Сетки становятся в 2 колонки вместо 3 */
-    .features-grid, .lessons-grid { 
-        grid-template-columns: repeat(2, 1fr); 
+@media (max-width: 991.98px) {
+    h1, h2, h3, h4, h5, h6, .page-title, .card-title {
+        text-align: center !important;
     }
-    .hero-text h1 { font-size: 36px; }
-    
-    /* Меню чуть уменьшаем */
-    .nav { gap: 20px; }
-    .nav-link { font-size: 15px; }
 
-    /* Центрируем заголовки на планшетах (по заданию) */
-    h1, h2, .page-title {
+    h1, .page-title {
+        font-size: 28px;
+    }
+
+    p {
+        text-align: center !important;
+    }
+
+    .main-content .btn,
+    .footer .btn {
+        width: 100%;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    .hero-section {
+        text-align: center;
+        padding: 36px 24px;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-figure {
+        margin: 20px auto 0 auto;
+    }
+
+    .hero-figure img {
+        max-width: 220px;
+        width: 70%;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .lesson-card .card-body,
+    .feature-card .card-body,
+    .progress-card,
+    .continue-card {
+        align-items: center;
+        text-align: center;
+    }
+
+    .lesson-header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .lesson-header h2 {
+        margin: 0 auto;
+    }
+
+    .profile-section {
+        text-align: center;
+        padding: 24px 16px;
+    }
+
+    .profile-section .card-body {
+        flex-direction: column;
+        text-align: center;
+        align-items: center !important;
+    }
+
+    .progress-stats {
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .completed-list li {
+        justify-content: center;
+    }
+
+    .nav-tabs {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .breadcrumb {
+        justify-content: center;
+    }
+
+    .main-content {
+        padding: 24px 16px 40px 16px;
+    }
+
+    .footer {
+        text-align: center;
+    }
+
+    .footer .row > * {
         text-align: center;
     }
 }
 
 /* ========================================= */
-/* МОБИЛЬНАЯ ВЕРСИЯ (до 768px)               */
+/* ПЛАНШЕТ (768 – 991.98px): МЕНЮ СВЕРХУ     */
 /* ========================================= */
-@media (max-width: 768px) {
-    /* Шапка */
-    .header { 
-        padding: 10px 20px; 
-        height: 70px; 
-        justify-content: flex-start; 
-    }
-    .logo-container { position: static; }
-    .nav { display: none; } /* Прячем верхнее меню */
-
-    /* Заголовки меньше и по центру (по заданию) */
-    h1, h2, .page-title { 
-        font-size: 26px; 
-        text-align: center; 
-        margin-bottom: 20px;
-    }
-    
-    /* Параграфы занимают 100% ширины и центрируются (по заданию) */
-    p { width: 100%; text-align: center; }
-
-    /* Изображения компактные и по центру (по заданию) */
-    .hero-section { flex-direction: column; text-align: center; padding: 30px 20px; }
-    .hero-figure { margin: 20px auto 0 auto; display: block; width: 100%; }
-    .hero-figure img { 
-        max-width: 80%; 
-        height: auto; 
-        margin: 0 auto; 
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .header .navbar {
+        min-height: 70px;
     }
 
-    /* Списки и сетки в одну колонку (по заданию) */
-    .features-grid, .lessons-grid, .progress-layout { 
-        grid-template-columns: 1fr; 
+    /* Верхнее меню горизонтальное */
+    .header .navbar-collapse {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-basis: auto;
+        flex-grow: 1;
+        align-items: center;
+        justify-content: center;
     }
-    
-    /* Отступы контента */
-    .main-content { padding: 20px; padding-bottom: 100px; }
-    .footer-content { flex-direction: column; }
-    
-    /* Профиль на странице прогресса */
-    .profile-section { flex-direction: column; text-align: center; }
 
-    /* Место под мобильное меню в подвале */
-    .footer { padding-bottom: 100px; }
+    .header .navbar-nav {
+        flex-direction: row !important;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto !important;
+        gap: 1.25rem !important;
+    }
 
-    /* МОБИЛЬНОЕ НИЖНЕЕ МЕНЮ (эффект появления) */
+    .navbar .nav-link {
+        font-size: 14px;
+        padding: 0.25rem 0 !important;
+        border-bottom: 3px solid transparent;
+    }
+
+    .navbar .nav-link.active {
+        border-bottom-color: var(--primary);
+    }
+
+    .logo-text {
+        font-size: 18px;
+    }
+
+    .header .navbar .btn {
+        padding: 0.25rem 0.6rem !important;
+        font-size: 13px !important;
+    }
+
+    /* На планшете нижняя панель НЕ нужна */
+    .mobile-bottom-nav {
+        display: none !important;
+    }
+}
+
+/* ========================================= */
+/* ТЕЛЕФОН (до 767.98px): МЕНЮ СНИЗУ         */
+/* ========================================= */
+@media (max-width: 767.98px) {
+    .header .navbar {
+        min-height: 70px;
+    }
+
+    /* Верхние ссылки скрываем */
+    .header .navbar-collapse {
+        display: none !important;
+    }
+
+    h1, h2, h3, h4, h5, h6, .page-title, .card-title {
+        font-size: 24px;
+        margin-bottom: 16px;
+    }
+
+    h3, h4, h5, h6, .card-title {
+        font-size: 20px;
+    }
+
+    .main-content {
+        padding: 20px 16px 100px 16px;
+    }
+
+    .footer {
+        padding-bottom: 100px;
+    }
+
+    .modal-dialog-scrollable {
+        height: calc(100% - 1rem) !important;
+        margin: 0.5rem auto !important;
+    }
+
+    .modal-dialog-scrollable .modal-body {
+        padding: 8px 14px 16px;
+    }
+
+    /* Нижняя мобильная панель */
     .mobile-bottom-nav {
         display: flex;
         position: fixed;
@@ -299,11 +738,11 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
         background-color: var(--white);
         border-top: 1px solid var(--border);
         justify-content: space-around;
-        padding: 10px 0 20px 0;
+        padding: 10px 0 18px 0;
         z-index: 1000;
-        animation: slideUp 0.3s ease-out; /* Эффект появления меню */
+        animation: slideUp 0.3s ease-out;
     }
-    
+
     .m-nav-item {
         display: flex;
         flex-direction: column;
@@ -314,21 +753,25 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
         font-size: 10px;
         font-weight: 500;
     }
-    
-    .m-nav-item.active { color: var(--primary); }
-    .m-nav-item svg { width: 22px; height: 22px; }
+
+    .m-nav-item.active {
+        color: var(--primary);
+    }
+
+    .m-nav-item svg {
+        width: 22px;
+        height: 22px;
+    }
 }
 
 /* ========================================= */
-/* АНИМАЦИИ (по заданию лабы 7)              */
+/* АНИМАЦИИ (Лаба 7)                         */
 /* ========================================= */
-/* 1. Выпадение мобильного меню снизу */
 @keyframes slideUp {
     from { transform: translateY(100%); }
     to { transform: translateY(0); }
 }
 
-/* 2. Плавное появление блоков (Fade-in) */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -340,20 +783,22 @@ summary { cursor: pointer; font-weight: 500; color: var(--primary); }
     }
 }
 
-/* Применяем эффект появления ко всем карточкам и блокам */
-.hero-section, 
-.lesson-card, 
-.progress-card, 
-.feature-card, 
+.hero-section,
+.lesson-card,
+.progress-card,
+.feature-card,
 .profile-section {
     animation: fadeIn 0.6s ease-out forwards;
 }
 
 /* ========================================= */
-/* ДОСТУПНОСТЬ (A11Y)                        */
+/* ДОСТУПНОСТЬ (A11Y, Лаба 7)                */
 /* ========================================= */
-/* Делаем видимую обводку при навигации с клавиатуры (Tab) */
-a:focus-visible, button:focus-visible, input:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;

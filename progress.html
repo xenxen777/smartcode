@@ -5,55 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="прогресс обучения, статистика, Python">
     <meta name="description" content="Отслеживание прогресса обучения на платформе SmartCode.">
-    
     <title>SmartCode - Мой прогресс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 </head>
 <body>
 
-    <!-- Шапка сайта (уже без аватарки) -->
     <header class="header">
-        <div class="logo-container">
-            <img src="images/logo.png" alt="Логотип SmartCode" width="40" height="40" class="logo-img" id="main-logo">
-            <span class="logo-text">SmartCode</span>
-        </div>
-        <nav class="nav">
-            <a href="index.html" class="nav-link">Главная</a>
-            <a href="lessons.html" class="nav-link">Уроки</a>
-            <a href="progress.html" class="nav-link active">Мой прогресс</a>
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container">
+                <a class="logo-container navbar-brand" href="index.html">
+                    <img src="images/logo.png" alt="Логотип SmartCode" width="40" height="40" class="logo-img" id="main-logo">
+                    <span class="logo-text">SmartCode</span>
+                </a>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-0 gap-lg-4">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lessons.html">Уроки</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="progress.html">Мой прогресс</a></li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-outline-primary btn-sm rounded-3 invisible d-none d-md-inline-block" tabindex="-1" aria-hidden="true">Регистрация</button>
+            </div>
         </nav>
     </header>
 
     <main class="main-content">
         <h1 class="page-title">Мой прогресс</h1>
-        
-        <!-- НОВЫЙ БЛОК: Профиль пользователя -->
-        <section class="profile-section">
-            <div class="profile-avatar">И</div>
-            <div class="profile-info">
-                <h2>Иван Иванов</h2>
-                <p>Ученик 8 класса • Платформа SmartCode</p>
+
+        <section class="profile-section card border-0 shadow-sm rounded-4">
+            <div class="card-body d-flex align-items-center gap-3 flex-wrap">
+                <div class="profile-avatar">И</div>
+                <div class="profile-info">
+                    <h2>Иван Иванов</h2>
+                    <p>Ученик 8 класса • Платформа SmartCode</p>
+                </div>
             </div>
         </section>
 
-        <div class="progress-layout">
-            <!-- Основной контент: Статистика -->
-            <section class="progress-main">
+        <div class="row g-4">
+            <section class="col-lg-8">
+                <h2 style="display: none;">Статистика прогресса</h2>
+
                 <div class="progress-card">
-                    <h2>Общий прогресс</h2>
+                    <h2 class="h4 fw-bold mb-3">Общий прогресс</h2>
                     <div class="progress-stats">
                         <span>Пройдено уроков</span>
                         <span class="success-text">1 из 3</span>
                     </div>
-                    <!-- Полоса прогресса -->
-                    <div class="progress-bar">
-                        <div class="progress-fill"></div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 33%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </div>
 
-                <div class="progress-card">
-                    <h3>Пройденные уроки</h3>
+                <div class="progress-card mb-0">
+                    <h3 class="h5 fw-bold mb-3">Пройденные уроки</h3>
                     <ul class="completed-list">
                         <li>
                             <span class="check-icon">✓</span>
@@ -63,22 +73,24 @@
                 </div>
             </section>
 
-            <!-- Боковая панель: Продолжить -->
-            <aside class="progress-aside">
+            <aside class="col-lg-4">
                 <div class="continue-card">
-                    <h3>Продолжить обучение</h3>
-                    <p>Следующий урок: <strong>Условные операторы</strong>.</p>
-                    <a href="lessons.html" class="btn btn-light">Перейти к урокам →</a>
+                    <div>
+                        <h3>Продолжить обучение</h3>
+                        <p>Следующий урок: <strong>Условные операторы</strong>.</p>
+                    </div>
+                    <a href="lessons.html" class="btn btn-light text-primary fw-medium">Перейти к урокам →</a>
                 </div>
             </aside>
         </div>
     </main>
 
     <footer class="footer">
-        <p>© 2026 SmartCode. Все права защищены.</p>
+        <div class="container text-center">
+            <p class="mb-0 text-secondary">© 2026 SmartCode. Все права защищены.</p>
+        </div>
     </footer>
 
-    <!-- МОБИЛЬНОЕ НИЖНЕЕ МЕНЮ -->
     <nav class="mobile-bottom-nav">
         <a href="index.html" class="m-nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -94,5 +106,6 @@
         </a>
     </nav>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -3,99 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO метатеги (по заданию) -->
     <meta name="keywords" content="Python, программирование, обучение, школьники, SmartCode, уроки">
     <meta name="description" content="SmartCode - образовательный ресурс для школьников 7-9 классов. Изучай основы Python с помощью коротких уроков и практических задач.">
-    
     <title>SmartCode - Главная</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <!-- Фавикон -->
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    <!-- Внутренние стили (по заданию лабы 6) -->
+
     <style>
-        /* Селектор по тегу */
         h1 { letter-spacing: -0.5px; }
-        
-        /* Селектор по классу */
-        .logo-text { text-transform: uppercase; }
+        .logo-text { letter-spacing: 0.2px; }
     </style>
 </head>
 <body>
 
-    <!-- Шапка сайта -->
     <header class="header">
-        <div class="logo-container">
-            <img src="images/logo.png" alt="Логотип SmartCode" width="40" height="40" class="logo-img" id="main-logo">
-            <span class="logo-text">SmartCode</span>
-        </div>
-        <nav class="nav">
-            <a href="index.html" class="nav-link active">Главная</a>
-            <a href="lessons.html" class="nav-link">Уроки</a>
-            <a href="progress.html" class="nav-link">Мой прогресс</a>
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container">
+                <a class="logo-container navbar-brand" href="index.html">
+                    <img src="images/logo.png" alt="Логотип SmartCode" width="40" height="40" class="logo-img" id="main-logo">
+                    <span class="logo-text">SmartCode</span>
+                </a>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-0 gap-lg-4">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lessons.html">Уроки</a></li>
+                        <li class="nav-item"><a class="nav-link" href="progress.html">Мой прогресс</a></li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-outline-primary btn-sm rounded-3" data-bs-toggle="modal" data-bs-target="#regModal">Регистрация</button>
+            </div>
         </nav>
-        
-        
     </header>
 
-    <!-- Основной контент -->
     <main class="main-content" style="background-color: transparent;">
-        <!-- Секция приветствия -->
         <section class="hero-section">
-            <div class="hero-text">
-                <h1>Учись кодить на Python</h1>
-                <p>Короткие уроки, практические задачи и отслеживание прогресса. Начни свой путь в IT прямо сейчас.</p>
-                <a href="lessons.html" class="btn btn-primary">Начать обучение</a>
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7 hero-text">
+                    <h1>Учись кодить на Python</h1>
+                    <p>Короткие уроки, практические задачи и отслеживание прогресса. Начни свой путь в IT прямо сейчас.</p>
+                    <a href="lessons.html" class="btn btn-primary">Начать обучение</a>
+                </div>
+                <div class="col-lg-5">
+                    <figure class="hero-figure">
+                        <img src="images/hero-illustration.png" alt="Иллюстрация программирования" width="200" height="150" class="img-fluid">
+                        <figcaption>Программирование — это просто!</figcaption>
+                    </figure>
+                </div>
             </div>
-            <!-- Иллюстрация с подписью -->
-            <figure class="hero-figure">
-                <img src="images/hero-illustration.png" alt="Иллюстрация программирования" width="200" height="150">
-                <figcaption>Программирование — это просто!</figcaption>
-            </figure>
         </section>
 
-        <!-- Секция преимуществ -->
         <section class="features-section">
             <h2>Почему SmartCode?</h2>
-            <div class="features-grid">
-                <article class="feature-card">
-                    <h3>Короткие уроки</h3>
-                    <p>Никакой воды. Только необходимая теория для решения задач.</p>
-                </article>
-                <article class="feature-card">
-                    <h3>Практика</h3>
-                    <p>После каждого урока ты закрепляешь знания в реальном коде.</p>
-                </article>
-                <article class="feature-card">
-                    <h3>Мой прогресс</h3>
-                    <p>Следи за своими достижениями и не теряй мотивацию.</p>
-                </article>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <article class="feature-card card h-100 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <h3>Короткие уроки</h3>
+                            <p>Никакой воды. Только необходимая теория для решения задач.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="feature-card card h-100 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <h3>Практика</h3>
+                            <p>После каждого урока ты закрепляешь знания в реальном коде.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="feature-card card h-100 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <h3>Мой прогресс</h3>
+                            <p>Следи за своими достижениями и не теряй мотивацию.</p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Подвал сайта -->
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-info">
-                <h3>SmartCode</h3>
-                <p>Образовательный ресурс для школьников.<br>Учись программировать с удовольствием!</p>
-            </div>
-            <!-- Форма обратной связи -->
-            <div class="feedback-form">
-                <h4>Остались вопросы? Напишите нам!</h4>
-                <form action="#" method="POST">
-                    <div class="form-row">
-                        <input type="text" placeholder="Ваше имя" required>
-                        <input type="email" placeholder="Email" required>
-                    </div>
-                    <textarea placeholder="Текст сообщения..." required></textarea>
-                    <button type="submit" class="btn btn-primary">Отправить</button>
-                </form>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5 footer-info">
+                    <h3>SmartCode</h3>
+                    <p>Образовательный ресурс для школьников.<br>Учись программировать с удовольствием!</p>
+                </div>
+                <div class="col-md-7 feedback-form">
+                    <h4>Остались вопросы? Напишите нам!</h4>
+                    <form action="#" method="POST">
+                        <div class="row g-2 mb-2">
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="email" class="form-control" placeholder="Email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="2" placeholder="Текст сообщения..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- МОБИЛЬНОЕ НИЖНЕЕ МЕНЮ (должно быть здесь, в самом низу) -->
     <nav class="mobile-bottom-nav">
         <a href="index.html" class="m-nav-item active">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -111,5 +131,65 @@
         </a>
     </nav>
 
+    <div class="modal fade" id="regModal" tabindex="-1" aria-labelledby="regModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title text-primary fw-bold" id="regModalLabel">Регистрация ученика</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="regFirstName">Имя</label>
+                                <input type="text" class="form-control" id="regFirstName" placeholder="Иван" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="regLastName">Фамилия</label>
+                                <input type="text" class="form-control" id="regLastName" placeholder="Иванов" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="regClass">Класс</label>
+                                <select class="form-select form-control" id="regClass" required>
+                                    <option value="">Выберите класс</option>
+                                    <option value="7">7 класс</option>
+                                    <option value="8">8 класс</option>
+                                    <option value="9">9 класс</option>
+                                </select>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label" for="regPhone">Телефон</label>
+                                <input type="tel" class="form-control" id="regPhone" placeholder="+7 (900) 123-45-67" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="regEmail">Электронная почта</label>
+                                <input type="email" class="form-control" id="regEmail" placeholder="student@mail.ru" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="regPassword">Пароль</label>
+                                <input type="password" class="form-control" id="regPassword" placeholder="Минимум 6 символов" minlength="6" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="regPasswordConfirm">Повторите пароль</label>
+                                <input type="password" class="form-control" id="regPasswordConfirm" placeholder="Повторите пароль" minlength="6" required>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="regAgree" required>
+                                    <label class="form-check-label" for="regAgree">
+                                        Я согласен с правилами платформы SmartCode
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-4" data-bs-dismiss="modal">Зарегистрироваться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
